@@ -23,7 +23,7 @@
             @foreach ($weekResults as $key => $weeks)
                 @foreach ($weeks as $weekKey => $week)
                     <!-- Column 1 -->
-                    <div class="cell span-2 week-title">{{ $week['week'] }}</div>
+                    <div class="cell span-3 week-title">{{ $week['week'] }}</div>
 
                     <!-- Columns 2-7 (top row) -->
                     <div class="cell leader player-name">
@@ -51,7 +51,7 @@
                     </div>
 
                     <!-- Column 8 -->
-                    <div class="cell span-2 no-right-border picks"><a href='picks/view/{{ $week["week"] }}'>Picks</a></div>
+                    <div class="cell span-3 no-right-border picks"><a href='picks/view/{{ $week["week"] }}'>Picks</a></div>
 
                     <!-- Columns 2-7 (bottom row) -->
                     <div class="cell player-name">
@@ -77,7 +77,33 @@
                     <div class="cell {{ $week['totals'][1]['class'] }}">
                         {{ $week['totals'][1]['total'] }}
                     </div>
-                    <div class="blank-row"></div>
+
+                    <!-- Columns 2-7 (bottom row) -->
+                    <div class="cell player-name">
+                        <span>{{ $week['users'][2]['name'] }}</span>
+
+                        @if($week['totals'][2]['class'] == 'total-leader')
+                            <span class="leader-label">(Leader)</span>
+                        @endif
+                    </div>
+                    <div class="cell">{{ $week['users'][2]['points'] }}</div>
+                    <div class="cell leader desktop-only">{{ $week['totals'][2]['wins'] }}</div>
+
+                    <div class="cell leader desktop-only">{{ $week['totals'][2]['tied'] }}</div>
+
+                    <div class="cell {{ $week['totals'][2]['class'] }} desktop-only">
+                        {{ $week['totals'][2]['name'] }}
+                    </div>
+
+                    <div class="cell mobile-only leader">
+                        {{ $week['totals'][2]['wins'] }}-{{ $week['totals'][2]['tied'] }}
+                    </div>
+
+                    <div class="cell {{ $week['totals'][2]['class'] }}">
+                        {{ $week['totals'][2]['total'] }}
+                    </div>
+
+                    <!-- <div class="blank-row"></div> -->
                 @endforeach
             @endforeach
         </div>

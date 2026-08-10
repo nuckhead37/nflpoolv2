@@ -65,13 +65,13 @@
                                     <td style="font-size:16px;padding:10px 8px;">
                                         {{ $player->name }}
                                     </td>
-                                    <td align="left">
+                                    <td align="right">
                                         {{ $player->total }}
                                     </td>
-                                    <td align="left">
+                                    <td align="right">
                                         {{ $player->wins }}
                                     </td>
-                                    <td align="left">
+                                    <td align="right">
                                         {{ $player->tied }}
                                     </td>
                                 </tr>

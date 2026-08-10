@@ -24,6 +24,12 @@
                 <div class='long-points vertical-text'>Points</div>
             </div>
             <div class="cell header"></div>
+            <div class="cell header vertical-text">Alex</div>
+            <div class="cell header">
+                <div class='short-points vertical-text'>Pts</div>
+                <div class='long-points vertical-text'>Points</div>
+            </div>
+            <div class="cell header"></div>
         </div>
         @foreach ($games as $game)
             <div class='row'>
@@ -32,7 +38,7 @@
 
                 @foreach ($game['users'] as $user)
                     <div class="cell short-name vertical-text">{{ $user['teamAbbreviated'] }}</div>
-                    <div class="cell long-name">{{ $user['team'] }}</div>
+                    <div class="cell long-name">{{ $user['teamAbbreviated'] }}</div>
                     <div class="cell points">{{ $user['points'] }}</div>
                     <div class="cell status-{{ $user['result'] }}"></div>
                 @endforeach

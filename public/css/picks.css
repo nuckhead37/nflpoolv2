@@ -51,7 +51,7 @@
 
 #view-picks-grid-table .row {
     display: grid;
-    grid-template-columns: 28% repeat(6, 12%);
+    grid-template-columns: 19% repeat(9, 9%);
 }
 
 #view-picks-grid-table .cell {
