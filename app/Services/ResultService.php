@@ -174,6 +174,7 @@ class ResultService
         [$result, $users] = $this->processResults(
             $results
         );
+
         return $result;
     }
 
