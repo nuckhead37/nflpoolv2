@@ -163,6 +163,10 @@
     grid-row: span 3;
 }
 
+#history-season-grid-table .span-2 {
+    grid-row: span 2;
+}
+
 /* Remove outer duplicate borders if desired */
 #history-season-grid-table > .cell:nth-child(7) {
     border-right: none;

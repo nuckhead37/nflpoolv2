@@ -53,6 +53,9 @@ class HistoryController extends Controller
             $year
         );
 
+        $data['class'] = $data['class'] = 'span-' . count($data['weekResults'][0]['week1']['users']);
+        $data['playerCount'] = count($data['weekResults'][0]['week1']['users']);
+
         return View('history/history_year', $data);
     }
 }

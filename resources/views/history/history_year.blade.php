@@ -20,7 +20,7 @@
             @foreach ($weekResults as $key => $weeks)
                 @foreach ($weeks as $weekKey => $week)
                     <!-- Column 1 -->
-                    <div class="cell span-3 week-title">{{ $week['week'] }}</div>
+                    <div class="cell {{ $class }} week-title">{{ $week['week'] }}</div>
 
                     <!-- Columns 2-7 (top row) -->
                     <div class="cell leader">{{ $week['users'][0]['name'] }}</div>
@@ -38,6 +38,7 @@
                     <div class="cell">{{ $week['totals'][1]['wins'] }}</div>
                     <div class="cell">{{ $week['totals'][1]['tied'] }}</div>
 
+                    @if ($playerCount === 3)
                     <!-- Columns 2-7 (bottom row) -->
                     <div class="cell {{ $week['totals'][2]['tied'] === 1 ? ' leader ' : '' }} ">{{ $week['users'][2]['name'] }}</div>
                     <div class="cell {{ $week['totals'][2]['tied'] === 1 ? ' leader ' : '' }}">{{ $week['users'][2]['points'] }}</div>
@@ -45,6 +46,7 @@
                     <div class="cell {{ $week['totals'][2]['class'] }}">{{ $week['totals'][2]['total'] }}</div>
                     <div class="cell">{{ $week['totals'][2]['wins'] }}</div>
                     <div class="cell">{{ $week['totals'][2]['tied'] }}</div>
+                    @endif
                 @endforeach
             @endforeach
         </div>
