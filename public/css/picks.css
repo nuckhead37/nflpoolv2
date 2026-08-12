@@ -172,6 +172,23 @@
         white-space: nowrap;
         margin: 0 auto;
     }
+
+    #view-picks-grid-table .row {
+        grid-template-columns:
+            19%
+            11% 11% 5%
+            11% 11% 5%
+            11% 11% 5%;
+    }
+
+    #view-picks-grid-table .status-tick,
+    #view-picks-grid-table .status-cross,
+    #view-picks-grid-table .status-none {
+        padding: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
 }
 
 @media (min-width: 768px) {

@@ -39,7 +39,7 @@
                 @foreach ($game['users'] as $user)
                     <div class="cell short-name vertical-text">{{ $user['teamAbbreviated'] }}</div>
                     <div class="cell long-name">{{ $user['teamAbbreviated'] }}</div>
-                    <div class="cell points">{{ $user['points'] }}</div>
+                    <div class="cell points vertical-text">{{ $user['points'] }}</div>
                     <div class="cell status-{{ $user['result'] }}"></div>
                 @endforeach
             </div>
