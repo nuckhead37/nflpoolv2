@@ -233,20 +233,30 @@ class PickService
         if (!$weekPlayed) {
             return 'none';
         }
+    
         if (empty($results)) {
             return 'none';
         }
+    
         if (!$pick) {
             return 'cross';
         }
+    
         foreach ($results as $result) {
             if ($scheduleId === $result['schedule_id']) {
-                return $pick->team_id === $result['nfl_team_id'] ? 'tick' : 'cross';
+    
+                if ($result['tied']) {
+                    return 'half';
+                }
+    
+                return $pick->team_id === $result['nfl_team_id']
+                    ? 'tick'
+                    : 'cross';
             }
         }
+    
         return 'cross';
-    }
-
+    }    
     public function enterResults(): View
     {
         $data = $this->helperService->getBasicInfo();

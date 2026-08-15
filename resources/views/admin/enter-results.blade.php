@@ -21,6 +21,7 @@
                         @php
                             $selectedTeam = $game['player']['teamId'] ?? null;
                         @endphp
+
                         <label class="team-btn {{ $selectedTeam == $game['awayId'] ? 'selected' : '' }}">
                             <input
                                 type="radio"
@@ -31,7 +32,9 @@
                             <span class="team-full">{{ $game['away'] }}</span>
                             <span class="team-short">{{ $game['awayShort'] }}</span>
                         </label>
+
                         <span class="at-sign">@</span>
+
                         <label class="team-btn {{ $selectedTeam == $game['homeId'] ? 'selected' : '' }}">
                             <input
                                 type="radio"
@@ -41,6 +44,17 @@
                             >
                             <span class="team-full">{{ $game['home'] }}</span>
                             <span class="team-short">{{ $game['homeShort'] }}</span>
+                        </label>
+
+                        <label class="team-btn {{ $selectedTeam === 'tie' ? 'selected' : '' }}">
+                            <input
+                                type="radio"
+                                name="games[{{ $game['id'] }}]"
+                                value="tie"
+                                {{ $selectedTeam === 'tie' ? 'checked' : '' }}
+                            >
+                            <span class="team-full">Tied</span>
+                            <span class="team-short">Tie</span>
                         </label>
                     </div>
                 </div>

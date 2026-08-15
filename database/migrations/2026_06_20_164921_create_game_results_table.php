@@ -14,7 +14,8 @@ return new class extends Migration
         Schema::create('game_results', function (Blueprint $table) {
             $table->id();
             $table->unsignedSmallInteger('schedule_id');
-            $table->unsignedSmallInteger('nfl_team_id');
+            $table->unsignedSmallInteger('nfl_team_id')->nullable();
+            $table->boolean('tied')->default(false);
             $table->timestamps();
         });
     }

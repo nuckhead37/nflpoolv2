@@ -344,7 +344,13 @@ class ResultService
         foreach ($schedules as &$schedule) {
             foreach ($results as $result) {
                 if ($schedule['id'] === $result['schedule_id']) {
-                    $schedule['player']['teamId'] = $result['nfl_team_id'];
+        
+                    if ($result['tied']) {
+                        $schedule['player']['teamId'] = 'tie';
+                    } else {
+                        $schedule['player']['teamId'] = $result['nfl_team_id'];
+                    }
+        
                 }
             }
         }
@@ -366,7 +372,8 @@ class ResultService
         $results = GameResults::select(
             [
                 'schedule_id',
-                'nfl_team_id'
+                'nfl_team_id',
+                'tied'
             ]
         )
         ->whereIn('schedule_id', $scheduleIds)
@@ -375,7 +382,8 @@ class ResultService
         foreach ($results as $result) {
             $data[] = [
                 'nfl_team_id' => $result->nfl_team_id,
-                'schedule_id' => $result->schedule_id
+                'schedule_id' => $result->schedule_id,
+                'tied' => $result->tied
             ];
         }
         return $data;
@@ -439,17 +447,27 @@ class ResultService
                     ];
                 }
     
-                $winnerId = $games[$pick->schedule_id] ?? null;
+                $gameResult = $games[$pick->schedule_id] ?? null;
     
-                if ($winnerId !== null && (int) $winnerId === (int) $pick->team_id) {
+                // Game finished tied - award half the selected points
+                if ($gameResult === 'tie') {
+                    $players[$userHash]['total'] += $pick->points / 2;
+                    continue;
+                }
+    
+                // Player correctly picked the winning team
+                if (
+                    $gameResult !== null &&
+                    (int) $gameResult === (int) $pick->team_id
+                ) {
                     $players[$userHash]['total'] += $pick->points;
                 }
             }
         }
-
+    
         return $players;
     }
-
+        
     public function calculateUserTotalForWeek_OLD(
         array $games,
         array $users,
@@ -533,18 +551,20 @@ class ResultService
         array $games
     ): void {
         $ids = collect($games)
-        ->map(function ($points, $game) {
-    
+            ->map(function ($points, $game) {
             $result = GameResults::where('schedule_id', $game)->first();
-    
             if (!$result) {
                 $result = new GameResults();
                 $result->schedule_id = $game;
             }
-    
-            $result->nfl_team_id = $points;
+            if ($points === 'tie') {
+                $result->nfl_team_id = null;
+                $result->tied = true;
+            } else {
+                $result->nfl_team_id = $points;
+                $result->tied = false;
+            }    
             $result->save();
-    
             return $result->id;
         })
         ->all();
