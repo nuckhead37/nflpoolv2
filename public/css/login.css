@@ -29,3 +29,25 @@ button:hover {
 .error {
     color: red;
 }
+
+.forgot-password {
+    display: block;
+    margin-top: 15px;
+    text-align: center;
+    color: #008E97;
+    text-decoration: none;
+}
+
+.forgot-password:hover {
+    text-decoration: underline;
+}
+
+.status {
+    color: #008E97;
+    margin-bottom: 15px;
+}
+
+.validation-error {
+    color: red;
+    margin-bottom: 15px;
+}
