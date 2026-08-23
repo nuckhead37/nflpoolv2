@@ -25,6 +25,10 @@
         >
 
         <button type="submit">Login</button>
+
+        <a href="{{ route('password.request') }}" class="forgot-password">
+            Forgot password?
+        </a>
     </form>
 </div>
 
