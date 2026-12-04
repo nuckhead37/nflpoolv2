@@ -147,3 +147,78 @@
         font-size: .85rem;
     }
 }
+
+#current-season-mobile-tables {
+    display: none;
+}
+
+@media (max-width: 768px) {
+    #current-season-grid-table {
+        display: none !important;
+    }
+
+    #current-season-mobile-tables {
+        display: block;
+        width: 100%;
+        color: #008E97;
+        margin-bottom: 30px;
+    }
+
+    .mobile-week {
+        margin-bottom: 16px;
+        border: 1px solid #008E97;
+    }
+
+    .mobile-week table {
+        width: 100%;
+        table-layout: fixed;
+        border-collapse: collapse;
+    }
+
+    .mobile-week th,
+    .mobile-week td {
+        border-right: 1px solid #008E97;
+        border-bottom: 1px solid #008E97;
+        padding: 7px 4px;
+        text-align: center;
+        overflow-wrap: anywhere;
+        font-size: 0.85rem;
+    }
+
+    .mobile-week th {
+        background: #f5f5f5;
+        font-weight: bold;
+    }
+
+    .mobile-results-table th:first-child {
+        width: 14%;
+    }
+
+    .mobile-results-table th:nth-child(2) {
+        width: 32%;
+    }
+
+    .mobile-results-table th:nth-child(n+3) {
+        width: 18%;
+    }
+
+    .mobile-total-table th:first-child {
+        width: 65%;
+    }
+
+    .mobile-total-table .total-leader {
+        color: #FC4C02;
+        font-weight: bold;
+    }
+
+    .mobile-picks {
+        padding: 8px;
+        text-align: right;
+    }
+
+    .mobile-picks a {
+        color: #008E97;
+        font-weight: bold;
+        text-decoration: none;
+    }
+}

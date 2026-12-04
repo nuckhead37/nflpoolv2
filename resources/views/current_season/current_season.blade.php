@@ -107,6 +107,65 @@
                 @endforeach
             @endforeach
         </div>
+        <div id="current-season-mobile-tables">
+            @foreach ($weekResults as $weeks)
+                @foreach ($weeks as $week)
+                    <div class="mobile-week">
+                        <table class="mobile-results-table">
+                            <thead>
+                                <tr>
+                                    <th>Week</th>
+                                    <th>Player</th>
+                                    <th>Score</th>
+                                    <th>Wins</th>
+                                    <th>Ties</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @for ($i = 0; $i < 3; $i++)
+                                    <tr>
+                                        @if ($i === 0)
+                                            <th scope="rowgroup" rowspan="3">
+                                                {{ $week['week'] }}
+                                            </th>
+                                        @endif
+                                        <td>{{ $week['users'][$i]['name'] }}</td>
+                                        <td>{{ $week['users'][$i]['points'] }}</td>
+                                        <td>{{ $week['totals'][$i]['wins'] }}</td>
+                                        <td>{{ $week['totals'][$i]['tied'] }}</td>
+                                    </tr>
+                                @endfor
+                            </tbody>
+                        </table>
+
+                        <table class="mobile-total-table">
+                            <thead>
+                                <tr>
+                                    <th>Leader</th>
+                                    <th>Total</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @for ($i = 0; $i < 3; $i++)
+                                    <tr>
+                                        <td class="{{ $week['totals'][$i]['class'] }}">
+                                            {{ $week['totals'][$i]['name'] }}
+                                        </td>
+                                        <td class="{{ $week['totals'][$i]['class'] }}">
+                                            {{ $week['totals'][$i]['total'] }}
+                                        </td>
+                                    </tr>
+                                @endfor
+                            </tbody>
+                        </table>
+
+                        <div class="mobile-picks">
+                            <a href='picks/view/{{ $week["week"] }}'>Picks</a>
+                        </div>
+                    </div>
+                @endforeach
+            @endforeach
+        </div>
     @else
         <div id="current-season-no-results-table">
             <h2>No weeks played yet</h2>
