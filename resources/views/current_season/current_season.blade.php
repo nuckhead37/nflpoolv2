@@ -10,9 +10,9 @@
             <div class="cell header">Player</div>
             <div class="cell header">Score</div>
 
+            <div class="cell header desktop-only">Leader</div>
             <div class="cell header desktop-only">Wins</div>
             <div class="cell header desktop-only">Tied</div>
-            <div class="cell header desktop-only">Leader</div>
 
 
             <!-- New -->
@@ -34,13 +34,13 @@
                         @endif
                     </div>
                     <div class="cell leader">{{ $week['users'][0]['points'] }}</div>
-                    <div class="cell leader desktop-only">{{ $week['totals'][0]['wins'] }}</div>
-
-                    <div class="cell leader desktop-only">{{ $week['totals'][0]['tied'] }}</div>
 
                     <div class="cell {{ $week['totals'][0]['class'] }} desktop-only">
                         {{ $week['totals'][0]['name'] }}
                     </div>
+                    <div class="cell leader desktop-only">{{ $week['totals'][0]['wins'] }}</div>
+
+                    <div class="cell leader desktop-only">{{ $week['totals'][0]['tied'] }}</div>
 
                     <div class="cell mobile-only leader">
                         {{ $week['totals'][0]['wins'] }}-{{ $week['totals'][0]['tied'] }}
@@ -62,13 +62,13 @@
                         @endif
                     </div>
                     <div class="cell">{{ $week['users'][1]['points'] }}</div>
-                    <div class="cell leader desktop-only">{{ $week['totals'][1]['wins'] }}</div>
-
-                    <div class="cell leader desktop-only">{{ $week['totals'][1]['tied'] }}</div>
 
                     <div class="cell {{ $week['totals'][1]['class'] }} desktop-only">
                         {{ $week['totals'][1]['name'] }}
                     </div>
+                    <div class="cell leader desktop-only">{{ $week['totals'][1]['wins'] }}</div>
+
+                    <div class="cell leader desktop-only">{{ $week['totals'][1]['tied'] }}</div>
 
                     <div class="cell mobile-only leader">
                         {{ $week['totals'][1]['wins'] }}-{{ $week['totals'][1]['tied'] }}
@@ -87,13 +87,13 @@
                         @endif
                     </div>
                     <div class="cell">{{ $week['users'][2]['points'] }}</div>
-                    <div class="cell leader desktop-only">{{ $week['totals'][2]['wins'] }}</div>
-
-                    <div class="cell leader desktop-only">{{ $week['totals'][2]['tied'] }}</div>
 
                     <div class="cell {{ $week['totals'][2]['class'] }} desktop-only">
                         {{ $week['totals'][2]['name'] }}
                     </div>
+                    <div class="cell leader desktop-only">{{ $week['totals'][2]['wins'] }}</div>
+
+                    <div class="cell leader desktop-only">{{ $week['totals'][2]['tied'] }}</div>
 
                     <div class="cell mobile-only leader">
                         {{ $week['totals'][2]['wins'] }}-{{ $week['totals'][2]['tied'] }}
@@ -117,8 +117,6 @@
                                     <th>Week</th>
                                     <th>Player</th>
                                     <th>Score</th>
-                                    <th>Wins</th>
-                                    <th>Ties</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -131,8 +129,6 @@
                                         @endif
                                         <td>{{ $week['users'][$i]['name'] }}</td>
                                         <td>{{ $week['users'][$i]['points'] }}</td>
-                                        <td>{{ $week['totals'][$i]['wins'] }}</td>
-                                        <td>{{ $week['totals'][$i]['tied'] }}</td>
                                     </tr>
                                 @endfor
                             </tbody>
@@ -141,17 +137,25 @@
                         <table class="mobile-total-table">
                             <thead>
                                 <tr>
-                                    <th>Leader</th>
-                                    <th>Total</th>
+                                    <th class="mobile-week-leader">Leader</th>
+                                    <th>Wins</th>
+                                    <th>Ties</th>
+                                    <th class="mobile-week-total">Total</th>
                                 </tr>
                             </thead>
                             <tbody>
                                 @for ($i = 0; $i < 3; $i++)
                                     <tr>
-                                        <td class="{{ $week['totals'][$i]['class'] }}">
+                                        <td class="{{ $week['totals'][$i]['class'] }} mobile-week-leader">
                                             {{ $week['totals'][$i]['name'] }}
                                         </td>
                                         <td class="{{ $week['totals'][$i]['class'] }}">
+                                            {{ $week['totals'][$i]['wins'] }}
+                                        </td>
+                                        <td class="{{ $week['totals'][$i]['class'] }}">
+                                            {{ $week['totals'][$i]['tied'] }}
+                                        </td>
+                                        <td class="{{ $week['totals'][$i]['class'] }} mobile-week-total">
                                             {{ $week['totals'][$i]['total'] }}
                                         </td>
                                     </tr>

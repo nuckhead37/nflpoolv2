@@ -189,6 +189,12 @@
         background: #f5f5f5;
         font-weight: bold;
     }
+    .mobile-week-total {
+        width: 75px;
+    }
+    .mobile-week-leader {
+        width: 170px !important;
+    }
 
     .mobile-results-table th:first-child {
         width: 14%;
